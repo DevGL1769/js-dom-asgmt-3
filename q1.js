@@ -1,25 +1,35 @@
 const button = document.querySelector('.btn.btn-primary');
 const dispVal = document.getElementById('display-value');
 dispVal.textContent = "";
-
-button.addEventListener('click', () => {
-    let fromVal = Number(document.getElementById('from-value').value);
-    let toVal = Number(document.getElementById('to-value').value);
-    dispVal.textContent = fromVal;
-
-    while(fromVal<=toVal){
-        dispVal.textContent = fromVal;
-        fromVal++;
-    } 
-})
+let timerId = null;
 
 button.addEventListener('click', () => {
     // 1. Read the current numbers from #from-value and #to-value
-    // 2. Keep a variable for the current count and show it right away in dispVal.textContent
-    // 3. Guard against invalid/non-counting cases (e.g., if current >= toVal)
+    const fromVal = Number(document.getElementById('from-value').value);
+    const toVal = Number(document.getElementById('to-value').value);
 
-    // 4. Start a setInterval (say every 200ms):
-    //    - Increase the current count by 1
-    //    - Update dispVal.textContent
-    //    - Stop the interval with clearInterval(timerId) once it reaches toVal
+    // 2. Keep a variable for the current count and show it right away in dispVal.textContent
+    if(timerId == null){
+        clearInterval(timerId);
+        timerId = null;
+    }
+
+    // 3. Guard against invalid/non-counting cases (e.g., if current >= toVal)
+    if(Number.isNaN(fromVal) || Number.isNaN(toVal) || fromVal>= toVal){
+        dispVal.textContent = Number.isNaN(fromVal) ? '':fromVal;
+        alert('Please input correct numeric values')
+        return;
+    }
+
+    let currentVal = fromVal;
+    dispVal.textContent = currentVal;
+
+    timerId = setInterval(() => {
+        currentVal++;
+        dispVal.textContent = currentVal;
+        if(currentVal>=toVal){
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }, 1000);
 });
