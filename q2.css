@@ -1,0 +1,18 @@
+.timer-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-box-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+}
+
+.counter-timer{
+    display: flex;
+    justify-content: center;
+}
