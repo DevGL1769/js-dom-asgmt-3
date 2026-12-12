@@ -1,0 +1,9 @@
+h1{
+    text-align: center;
+    color: white;
+}
+
+.theme-input-container{
+    display: flex;
+    justify-content: center;
+}
