@@ -2,6 +2,8 @@ const buttons = document.querySelector('.timer-box-container');
 const dispText = document.querySelector('.counter-timer');
 let intervalId = null;
 
+dispText.textContent="";
+
 buttons.addEventListener('click', (event) => {
     const btn = event.target.closest('button');
     if(!btn) return;
